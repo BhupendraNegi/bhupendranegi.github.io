@@ -2,7 +2,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     Ascii85 (2.0.1)
-    addressable (2.9.1)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     afm (1.0.0)
     async (2.42.0)
@@ -28,6 +28,7 @@ GEM
       ffi (>= 1.15.0)
       logger
     eventmachine (1.2.7)
+    ffi (1.17.4)
     ffi (1.17.4-arm64-darwin)
     ffi (1.17.4-x86_64-darwin)
     ffi (1.17.4-x86_64-linux-gnu)
@@ -89,6 +90,10 @@ GEM
     logger (1.7.0)
     mercenary (0.4.0)
     metrics (0.15.0)
+    mini_portile2 (2.8.9)
+    nokogiri (1.19.5)
+      mini_portile2 (~> 2.8.2)
+      racc (~> 1.4)
     nokogiri (1.19.5-arm64-darwin)
       racc (~> 1.4)
     nokogiri (1.19.5-x86_64-darwin)
@@ -103,7 +108,7 @@ GEM
       hashery (~> 2.0)
       ruby-rc4
       ttfunk
-    public_suffix (7.0.5)
+    public_suffix (7.1.0)
     racc (1.8.1)
     rainbow (3.1.1)
     rb-fsevent (0.11.2)
