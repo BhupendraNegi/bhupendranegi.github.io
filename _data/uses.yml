@@ -12,15 +12,18 @@
 - group: Editor & Terminal
   icon: monitor # lucide icon for the group heading
   items:
-    - name: RubyMine
-      lucide: code-2
-      detail: My main IDE for Ruby and Rails work.
     - name: VS Code
       icon: vscode-plain
-      detail: For everything else, with the Claude Code extension.
+      detail: My main IDE. I use Claude Code and Codex right in the editor.
+    - name: RubyMine
+      lucide: code-2
+      detail: I also use RubyMine for Ruby and Rails projects.
+    - name: Rex
+      lucide: layers
+      detail: My daily workspace for project sessions. I keep Codex in one pane and run the project’s commands alongside it.
     - name: Terminals
       lucide: square-terminal
-      detail: iTerm2 day to day; trying out Ghostty.
+      detail: Ghostty is my everyday terminal. I still open iTerm2 occasionally.
     - name: Shell
       lucide: terminal
       detail: zsh with Oh My Zsh.
@@ -34,6 +37,9 @@
     - name: Ruby & Rails
       icon: ruby-plain
       detail: Ruby 4.0.10 and Rails 8.1.4.1 — my main backend stack.
+    - name: Hotwire
+      lucide: layers
+      detail: Turbo and Stimulus for interactive screens in Rails apps.
     - name: JavaScript / TypeScript
       icon: typescript-plain
       detail: Vanilla JS on this site; TypeScript at work and in side projects.
@@ -59,19 +65,40 @@
     - name: Codex
       lucide: sparkles
       detail: OpenAI's coding agent.
+    - name: Antigravity
+      lucide: code-2
+      detail: An AI coding environment for working through changes across a project. I also have its agy command in my terminal.
+    - name: Cursor
+      lucide: mouse-pointer-2
+      detail: For asking questions about a codebase and editing the relevant files in the same window.
     - name: GitHub Copilot
       lucide: wand-2
       detail: Inline completions in the editor.
+    - name: ChatGPT
+      lucide: message-square
+      detail: A separate window for talking through a design choice or making sense of an unfamiliar error.
+    - name: Skills Manager
+      lucide: layers
+      detail: Where I organize the skills I use with my AI coding tools.
 
 - group: Dev Tools & Infra
   icon: wrench
   items:
-    - name: Git & GitHub
+    - name: Homebrew & mise
+      lucide: package
+      detail: Homebrew installs my macOS command-line tools. mise switches Ruby and Node versions when I change projects.
+    - name: Git, GitHub & GitHub CLI
       icon: git-plain
-      detail: Version control and where this site lives.
+      detail: I use gh for issues and pull requests. GitHub Actions builds this site and deploys it to Pages.
     - name: Docker / Colima
       icon: docker-plain
       detail: Containers and a lightweight local runtime on macOS.
+    - name: PostgreSQL & Solid Queue
+      icon: postgresql-plain
+      detail: PostgreSQL stores application data and backs the job queue in my Rails projects.
+    - name: Meilisearch
+      lucide: search
+      detail: Full-text search for Rails apps, with background jobs to keep the index current.
     - name: Jupyter Notebook
       icon: jupyter-plain
       detail: For data exploration and quick experiments.
@@ -101,12 +128,15 @@
 - group: Apps & Services
   icon: app-window
   items:
+    - name: Postman
+      lucide: send
+      detail: For trying API requests and inspecting the response while I’m developing.
     - name: Design
       icon: figma-plain
       detail: Figma for UI design.
     - name: Diagrams
       lucide: workflow
-      detail: Mermaid AI for diagrams and flowcharts.
+      detail: I sketch diagrams in Paper and use Mermaid AI for flowcharts.
     - name: Music
       lucide: music
       detail: Spotify and YouTube Music on while I code.

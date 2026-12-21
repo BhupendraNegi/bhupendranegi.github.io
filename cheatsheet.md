@@ -1,7 +1,7 @@
 ---
 layout: cheatsheet
 title: Dev Cheatsheet
-description: A practical developer cheatsheet — copy-paste commands for Git, Ruby on Rails, RSpec, JavaScript/TypeScript, Yarn, Docker, Kamal, Lima/Colima, MySQL, and everyday shell work.
+description: Commands for Git and GitHub CLI, Rex, Ruby on Rails, Jekyll, PostgreSQL, MySQL, Docker, and everyday development.
 subtitle: A no-fluff reference for day-to-day development.
 permalink: /cheatsheet/
 # Split each heading into its own anchored search result (see search.json).
@@ -127,6 +127,13 @@ git bisect start                # binary-search for the commit that broke things
 git tag -a v1.0 -m "release"    # create an annotated tag
 ```
 
+### Trace a Git setting
+
+```bash
+git config --show-origin --get pull.rebase   # see which file sets the pull strategy
+git config --local --get user.name           # check for a repository-specific author name
+```
+
 ### Oh My Zsh git aliases
 
 Shortcuts from the [Oh My Zsh git plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git){:target="_blank" rel="noopener"} — the ones I type all day:
@@ -146,6 +153,326 @@ ggpush     # git push origin <current-branch>
 ggpull     # git pull origin <current-branch>
 grbi       # git rebase -i
 gstp       # git stash pop
+```
+
+## GitHub CLI
+
+Run these from a local checkout. The PR commands use the current branch when you omit the PR number.
+
+### Review a pull request
+
+```bash
+gh pr status                       # find your PRs and review requests
+gh pr view                         # read the current PR’s description and status
+gh pr diff --name-only             # list the files changed in the current PR
+gh pr checks --watch               # follow checks until they finish
+```
+
+### Find a failed Actions step
+
+```bash
+gh run list --branch main --limit 10   # find the run ID for a recent build
+gh run view <run-id> --log-failed      # read the failed steps’ output
+gh run view <run-id> --web             # open the full run on GitHub
+```
+
+### Run a workflow on a branch
+
+For workflows that declare `workflow_dispatch`. Dispatching starts the actual workflow, including any deployment steps it defines.
+
+```bash
+gh workflow list
+gh workflow run <workflow-file> --ref <branch>
+gh run list --workflow <workflow-file> --branch <branch> --limit 5
+gh run watch <run-id> --exit-status
+```
+
+## VS Code
+
+### Open a checkout in VS Code
+
+```bash
+code .                        # open the current directory
+code -g <file>:<line>         # jump to a specific line
+code --diff <before> <after>  # compare two local files
+```
+
+## Codex
+
+Start with `codex` in your project directory. Inside its prompt, type `/` to open the command picker. For a typical change, try `/plan` before editing, `/diff` to inspect the patch, then `/review` for a second pass. This reference follows the macOS CLI 0.179.0. The picker shows which features your session supports. [Codex CLI command definitions](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/tui/src/slash_command.rs){:target="_blank" rel="noopener"}
+
+### Resume a Codex session
+
+```bash
+codex resume                  # choose a previous session
+codex resume --last           # continue the latest session for this directory
+```
+
+### Codex conversations and files
+
+| Command | What it does |
+| --- | --- |
+| `/new` | Start a fresh conversation. |
+| `/clear` | Clear the terminal display and begin a new chat. |
+| `/resume` | Pick a saved conversation to continue. |
+| `/fork` | Try another approach in a copy of the conversation. |
+| `/worktree` | Continue work in a separate Git worktree. |
+| `/rename` | Give the current conversation a recognizable name. |
+| `/archive` | Move the conversation into the archive. |
+| `/delete` | Permanently remove the current conversation. |
+| `/compact` | Condense older context to make room for more work. |
+| `/recap` | Get a summary of where the conversation stands. |
+| `/copy` | Put all or part of the latest response on the clipboard. |
+| `/export` | Save the conversation as Markdown. |
+| `/side`, `/btw` | Ask a question in a side conversation. |
+| `/app` | Open this session in the desktop app. |
+| `/cd` | Change the working directory. |
+| `/pwd`, `/cwd` | Display the current working directory. |
+| `/mention` | Pick a file to reference in your prompt. |
+| `/quit`, `/exit` | Leave the interactive CLI. |
+
+Try `/rename rails-upgrade` to label a session, or `/btw what does this task depend on?` to ask a side question.
+
+### Codex planning and review
+
+| Command | What it does |
+| --- | --- |
+| `/plan` | Discuss an implementation plan. |
+| `/goal` | Set or inspect a longer-running objective. |
+| `/persistent` | Enable persistent mode when available. |
+| `/review` | Ask for a review of the current changes. |
+| `/diff` | Inspect the working changes, including new files. |
+| `/init` | Generate an AGENTS.md guide for the repository. |
+| `/agents` | Open the agent management view. |
+| `/subagents` | Switch between subagent conversations. |
+| `/dot` | Open your Dot conversation. |
+| `/presets` | Save or reuse a prompt or command sequence. |
+
+### Codex models, tools and settings
+
+| Command | What it does |
+| --- | --- |
+| `/model` | Select a model and its reasoning effort. |
+| `/config` | Change Codex preferences. |
+| `/status` | Inspect this session’s configuration and token use. |
+| `/usage` | Check account limits and available usage resets. |
+| `/permissions` | Inspect or select the session’s permission mode. |
+| `/approve` | Approve one retry after an automatic review denial. |
+| `/setup-default-sandbox` | Set up the elevated sandbox on supported installations. |
+| `/experimental` | Choose which experimental features to enable. |
+| `/daybreak` | Switch the Daybreak feature on or off if offered. |
+| `/memories` | Configure how Codex creates and uses memories. |
+| `/ide` | Include context from your connected editor. |
+| `/skills` | Find skills for the current task. |
+| `/hooks` | Inspect or configure lifecycle hooks. |
+| `/mcp` | Inspect MCP tools and server login options. |
+| `/apps` | Manage connected apps. |
+| `/plugins` | Browse available plugins. |
+| `/import` | Bring supported Claude Code settings and sessions into Codex. |
+| `/logout` | Sign out of Codex. |
+
+### Codex terminal and diagnostics
+
+| Command | What it does |
+| --- | --- |
+| `/keymap` | Customize keyboard shortcuts. |
+| `/vim` | Toggle Vim-style editing in the prompt. |
+| `/voice` | Start or stop voice input, or open voice settings. |
+| `/raw` | Toggle plain scrollback for selecting terminal text. |
+| `/tui` | Select the terminal interface for the next launch. |
+| `/title` | Choose what the terminal window title displays. |
+| `/statusline` | Select the information in the status line. |
+| `/theme` | Change syntax highlighting colors. |
+| `/pets`, `/pet` | Select or hide the terminal companion. |
+| `/daemon` | Manage the local background server. |
+| `/rc`, `/remote` | Manage remote control for that server. |
+| `/ps` | List background terminals started by Codex. |
+| `/stop`, `/clean` | Stop all background terminals in the session. |
+| `/warnings` | Read saved session warnings. |
+| `/debug-config` | Inspect which configuration layers provided a setting. |
+| `/feedback` | Prepare diagnostic feedback or save a local ZIP. |
+
+## Claude Code
+
+Launch `claude` in the shell. Type `/help` or open the `/` picker inside Claude to see what your installation offers. A useful first sequence is `/plan` to scope the change, `/diff` to inspect it, and `/compact` when the conversation gets long. Some entries below are bundled skills or workflows; availability varies by release, platform, plan, and plugins. User-defined skills appear under their own names. [Anthropic’s command reference and availability notes](https://code.claude.com/docs/en/commands){:target="_blank" rel="noopener"}
+
+### Claude conversations and navigation
+
+| Command | What it does |
+| --- | --- |
+| `/help` | See commands available in this session. |
+| `/add-dir` | Give the session access to another working directory. |
+| `/cd` | Change working directory while keeping the conversation. |
+| `/clear`, `/reset`, `/new` | Start with empty context; the old conversation remains resumable. |
+| `/resume`, `/continue` | Reopen a conversation by name or ID, or choose from the picker. |
+| `/branch` | Continue in a separate copy of the conversation. |
+| `/fork` | Copy the current conversation into a background session. |
+| `/background`, `/bg` | Move this session into the background. |
+| `/btw` | Ask a side question outside the main conversation history. |
+| `/rename` | Give this session a name. |
+| `/recap` | Request a one-line session summary. |
+| `/compact` | Summarize older turns, optionally specifying what to retain. |
+| `/autocompact` | Set when automatic summarization kicks in. |
+| `/context` | Inspect how the context window is being used. |
+| `/copy` | Copy a response to the clipboard. |
+| `/export` | Write the conversation to a text file or clipboard. |
+| `/rewind`, `/checkpoint`, `/undo` | Choose an earlier checkpoint for conversation or code recovery. |
+| `/desktop`, `/app` | Continue in Claude Code Desktop. |
+| `/teleport` | Bring a cloud session into this terminal. |
+| `/remote-control`, `/rc` | Connect remotely to the running local session. |
+| `/remote-env` | Select the cloud environment for remote sessions. |
+| `/exit`, `/quit` | Leave the CLI or detach from an attached background session. |
+
+Try `/add-dir ../shared-lib` to include a sibling project, or `/compact keep the migration decisions and test failures` to guide the summary.
+
+### Claude plans, agents and workflows
+
+| Command | What it does |
+| --- | --- |
+| `/plan` | Work out the implementation before making edits. |
+| `/goal` | Set a completion condition for continued work. |
+| `/agents` | Get guidance on defining and managing subagents. |
+| `/list-agents` | See the agents currently running. |
+| `/subtask` | Delegate a task to a background agent with inherited context. |
+| `/tasks` | Inspect or manage background tasks. |
+| `/stop` | Stop a background session. |
+| `/workflows` | Track running workflows and control their execution. |
+| `/workflow-authoring` | Load guidance for writing workflows. |
+| `/loop`, `/proactive` | Repeat a prompt at an interval while the session runs. |
+| `/schedule`, `/routines` | Manage scheduled work in the cloud. |
+| `/batch` | Plan and distribute a large change across worktrees. |
+| `/deep-research` | Research a question across multiple sources. |
+| `/advisor` | Configure the legacy secondary-model advisor where available. |
+
+### Claude code, review and delivery
+
+| Command | What it does |
+| --- | --- |
+| `/init` | Create project guidance in CLAUDE.md. |
+| `/diff` | Inspect working-tree changes. |
+| `/code-review`, `/review`, `/ship:review` | Review a diff, branch, or pull request. |
+| `/security-review` | Review current branch changes for security concerns. |
+| `/ultrareview` | Request a deeper cloud-based review. |
+| `/eval-builder` | Evaluate code review against earlier bugs in your project. |
+| `/simplify` | Look for ways to simplify the changed code. |
+| `/run` | Launch and interact with the application. |
+| `/verify` | Build or run the application to check a change. |
+| `/run-skill-generator` | Teach the run and verification skills how this project works. |
+| `/ship` | Start the commit, push, and PR workflow. |
+| `/steward`, `/ship:steward` | Monitor an open pull request. |
+| `/autofix-pr` | Start a cloud session that watches a PR and pushes fixes. |
+| `/debug` | Enable session diagnostics and investigate a problem. |
+| `/doctor`, `/checkup` | Diagnose installation or configuration problems. |
+| `/heapdump` | Write a local memory snapshot for diagnostics. |
+
+### Claude configuration and integrations
+
+| Command | What it does |
+| --- | --- |
+| `/config`, `/settings` | Inspect or update settings. |
+| `/update-config` | Describe a settings change for Claude to apply. |
+| `/status` | Inspect version, account, and environment details. |
+| `/model` | Select a model for Claude Code. |
+| `/effort` | Set the reasoning effort level. |
+| `/fast` | Toggle fast mode on supported models. |
+| `/memory` | Manage project instructions and automatic memory. |
+| `/permissions`, `/allowed-tools` | Review the rules for tool access. |
+| `/sandbox` | Configure sandboxing on a supported platform. |
+| `/auto-mode-setup` | Draft and review project settings for auto mode. |
+| `/claude-approvals` | Inspect or edit a Claude Approvals policy. |
+| `/fewer-permission-prompts` | Review suggested rules for frequently approved read-only commands. |
+| `/hooks` | Inspect configured hooks. |
+| `/skills` | Browse the skills available in the current session. |
+| `/skill-doctor` | Inspect skill usage and context cost. |
+| `/reload-skills` | Rediscover skills added or edited during a session. |
+| `/plugin` | Install or manage plugins. |
+| `/reload-plugins` | Apply changes to active plugins. |
+| `/plugin-authoring` | Get guidance for building a plugin mod. |
+| `/mcp` | Inspect MCP servers and manage connections. |
+| `/ide` | Inspect or connect an editor integration. |
+| `/chrome` | Configure the Chrome integration. |
+| `/claude-in-chrome` | Use the enabled browser integration for a task. |
+| `/claude-api` | Load guidance for Claude API development. |
+| `/import` | Bring supported configuration over from another coding agent. |
+| `/install-github-app` | Set up the Claude GitHub App for a repository. |
+| `/install-slack-app` | Open the Slack integration setup. |
+| `/web-setup` | Connect GitHub for cloud sessions. |
+| `/setup-bedrock` | Set up an Amazon Bedrock connection. |
+| `/setup-vertex` | Set up a Google Cloud provider connection. |
+
+### Claude interface and artifacts
+
+| Command | What it does |
+| --- | --- |
+| `/keybindings` | Edit keyboard shortcuts. |
+| `/terminal-setup` | Configure terminal keybindings such as multiline entry. |
+| `/theme` | Select a color scheme. |
+| `/color` | Set a prompt-bar color for this session. |
+| `/statusline` | Configure the information displayed in the status line. |
+| `/output-style` | Choose a response style. |
+| `/focus` | Switch to a condensed view of your prompt and the response. |
+| `/scroll-speed` | Tune mouse-wheel scrolling. |
+| `/tui` | Switch terminal rendering modes. |
+| `/voice` | Set up or toggle dictation. |
+| `/motion` | Create an animated artifact. |
+| `/design` | Draft an interface or screen flow. |
+| `/design-sync` | Publish a project’s React design system to Claude Design. |
+| `/dataviz` | Get guidance for charts and visualizations. |
+| `/slides` | Create a presentation artifact. |
+| `/whiteboard` | Create a whiteboard artifact. |
+| `/artifacts` | Browse and attach available artifacts. |
+| `/artifact-capabilities` | Check which runtime features an artifact can use. |
+| `/artifact-diagramming` | Load guidance for diagrams inside artifacts. |
+| `/buddy` | Choose a seasonal terminal pet when offered. |
+| `/radio` | Open Claude FM for background music. |
+| `/stickers` | Check sticker availability. |
+
+### Claude account, usage and support
+
+| Command | What it does |
+| --- | --- |
+| `/login` | Sign in to an account. |
+| `/logout` | Sign out of the current account. |
+| `/usage`, `/cost` | Inspect usage, cost, and plan limits. |
+| `/stats` | Open the statistics tab of the usage view. |
+| `/usage-credits` | Configure or request additional usage credits. |
+| `/rate-limit-options` | See available options after reaching a usage limit. |
+| `/upgrade` | Open plan upgrade options. |
+| `/access` | Check which verification programs your account belongs to. |
+| `/privacy-settings` | Inspect or change privacy preferences. |
+| `/passes` | Share an eligible guest pass. |
+| `/project` | Attribute the session’s usage to a Claude project. |
+| `/tags` | Apply administrator-defined tags to the session. |
+| `/insights` | Generate a local report on recent session activity. |
+| `/team-onboarding` | Draft onboarding guidance from team usage patterns. |
+| `/powerup` | Explore interactive Claude Code lessons. |
+| `/notifications` | See notices for the session. |
+| `/mobile`, `/ios`, `/android` | Show the mobile app download code. |
+| `/changelog`, `/release-notes` | Read version-specific changes. |
+| `/restart`, `/update` | Restart the CLI and resume the session. |
+| `/bug`, `/feedback`, `/share` | Prepare a report and review what conversation data to include. |
+
+**Older Claude commands.** For `/pr-comments`, ask Claude to read the PR comments. For `/ultraplan`, use `/plan`. Vim editing is now configured in settings. The older `/vim`, `/design-login`, `/design consent`, and `/design revoke` entries are version-dependent or retired.
+
+## Rex
+
+In a Rex session, a window is a tab and a block is a pane.
+
+### Find a session or pane
+
+```bash
+rex whoami                         # identify your current session, window, and block
+rex ls                             # list sessions
+rex block ls                       # find the block ID for a pane
+rex capture -b <block-id> --trim   # read that pane’s output without switching to it
+```
+
+### Work alongside a running server
+
+```bash
+rex split                          # open a shell beside the current pane
+rex run --split=below -- bin/rails server   # start a Rails server in a lower pane
+rex run --wait -- bin/rails test   # run tests in a new tab and return their exit status
 ```
 
 ## Files & Processes
@@ -398,6 +725,31 @@ ipconfig getifaddr en0           # your LAN IP (macOS)
 curl -s ifconfig.me              # your public IP
 ```
 
+## SOPS
+
+For projects that keep encrypted configuration in Git. These examples assume the project has a `.sops.yaml` creation rule matching `secrets/dev.yaml` and you have access to its configured key. For setup with age, see [Managing Secrets With SOPS]({% post_url 2025-03-10-Managing-Secrets-With-SOPS %}).
+
+### Encrypt and edit a YAML file
+
+```bash
+sops encrypt --in-place secrets/dev.yaml   # first time only, on an untracked plaintext file
+sops filestatus secrets/dev.yaml           # check for SOPS encryption metadata
+sops edit secrets/dev.yaml                 # edit in your configured editor and re-encrypt on save
+git diff -- secrets/dev.yaml               # review the encrypted working-tree changes
+```
+
+### Read one setting or update recipients
+
+```bash
+sops decrypt --extract '["database"]["host"]' secrets/dev.yaml
+```
+
+This prints the selected value to your terminal. To apply a recipient change from `.sops.yaml` to an existing file, run the following command and review the proposed change before confirming.
+
+```bash
+sops updatekeys secrets/dev.yaml
+```
+
 ## Ruby & Rails
 
 Version managers, dependencies, the run stack, and migrations.
@@ -473,16 +825,30 @@ npm ls                           # list installed packages
 
 ```bash
 bundle install                   # install gems from the Gemfile
+bundle check                     # check whether the locked gems are installed
+bundle config get path           # check where Bundler is configured to install gems
+bundle config get without        # see which gem groups Bundler skips
 bundle update <gem>              # bump a single gem
 bundle exec <command>           # run within the bundle
 gem pristine --all              # restore installed gems
 gem cleanup                     # remove old gem versions
 ```
 
+### Project binstubs
+
+From the repository root, use the scripts supplied by that project. In this portfolio:
+
+```bash
+bin/setup                        # install the project dependencies
+bin/dev                          # serve the site locally
+bin/lint --quick                 # run source checks without rebuilding the site
+```
+
 ### Run the stack
 
 ```bash
 bin/rails s -p 3000              # start the server
+bin/rails assets:precompile      # build the Rails app’s assets
 redis-server                     # start Redis
 overmind start                   # start every Procfile process
 overmind connect <process>       # attach to one process (e.g. web, workers)
@@ -599,6 +965,54 @@ npx tsc --noEmit             # type-check only — ideal for CI and pre-commit
 npx tsc --watch              # recompile on save
 npx tsc <file>.ts            # compile a single file (ignores tsconfig)
 ```
+
+## Jekyll
+
+### Preview posts and publication dates
+
+From the site root, choose the preview you need. Each command starts its own server.
+
+```bash
+bundle exec jekyll serve --livereload   # refresh the browser when you save
+bundle exec jekyll serve --drafts       # include unpublished files in _drafts
+bundle exec jekyll serve --future       # include posts dated after the build time
+```
+
+### Check this portfolio before publishing
+
+```bash
+npm run build    # regenerate the icons and CSS, then build the site
+./bin/lint       # check the source, rendered HTML, and internal links
+```
+
+## PostgreSQL
+
+### Connect to a local database
+
+```bash
+pg_isready -h localhost -p 5432       # is the server accepting connections?
+psql -h localhost -d <database>       # connect using your default database user
+bin/rails dbconsole                   # use the Rails app’s database configuration
+```
+
+### Inspect a table in psql
+
+Type these at the **psql prompt**. Use your table name in place of `articles`.
+
+```text
+\conninfo
+\dt
+\d+ articles
+```
+
+In order, these show your current connection, list visible tables, and describe the columns and indexes on `articles`.
+
+```text
+\x auto
+\timing on
+```
+
+Auto-expanded output makes wide rows easier to read. Timing prints the duration after each SQL statement. Use `\q` to leave psql.
 
 ## MySQL
 
@@ -782,6 +1196,7 @@ limactl shell <vm-name> -- bash -c "cd <app-dir> && docker compose \
 ### Colima
 
 ```bash
+colima list                        # list profiles and see which VMs are running
 colima start                       # start the default VM
 colima stop <profile>              # stop a profile
 colima status                      # show status
