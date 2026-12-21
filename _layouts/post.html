@@ -35,6 +35,13 @@ comments: true
         </div>
       </header>
 
+      {% if page.animated_cover and page.cover %}
+        <picture class="post-animated-cover">
+          <source type="image/webp" media="(prefers-reduced-motion: no-preference)" srcset="{{ page.cover | replace: '.jpg', '.webp' | relative_url }}">
+          <img src="{{ page.cover | relative_url }}" alt="{{ page.title | escape }}" width="1200" height="750">
+        </picture>
+      {% endif %}
+
       <div class="entry site-prose" data-post-content data-reveal>
         {{ content }}
         <p class="post-footer">Thanks for reading! Let me know if you have any comments or feedback.</p>

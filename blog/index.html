@@ -46,7 +46,7 @@ description: Articles by Bhupendra Negi on Ruby on Rails, React, data pipelines,
             {% comment %} WebP for the page, JPEG kept as fallback and for the
             og:image social card (head.html uses `cover` as-is). {% endcomment %}
             <picture>
-              <source type="image/webp" srcset="{{ post.cover | replace: '.jpg', '.webp' }}">
+              <source type="image/webp"{% if post.animated_cover %} media="(prefers-reduced-motion: no-preference)"{% endif %} srcset="{{ post.cover | replace: '.jpg', '.webp' }}">
               <img src="{{ post.cover }}" alt="" loading="lazy">
             </picture>
           {% elsif post.techs %}

@@ -3786,11 +3786,23 @@
   }
 
   /* End-of-article navigation to the newer/older post. */
+  .post-animated-cover img {
+    border-radius: 0.75rem;
+    display: block;
+    height: auto;
+    margin-bottom: 1.5rem;
+    width: 100%;
+  }
+
   .post-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
     margin: 2.5rem 0 0;
+  }
+
+  .post-nav + #disqus_thread {
+    margin-block-start: clamp(1.5rem, 4vw, 2.5rem);
   }
 
   .post-nav-link {
