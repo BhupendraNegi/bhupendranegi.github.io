@@ -10,17 +10,18 @@ sitemap: false
 noindex: true
 ---
 
+{% include joining_date.html %}
 {% assign resume = site.data.resume %}
 {% assign resume_pdf = '/assets/images/bhupendra_resume.pdf' | relative_url %}
 
 <section class="resume-page" aria-labelledby="resume-heading">
-  <header class="page-hero page-hero--center" data-reveal>
+  <header class="page-hero page-hero--center">
     <p class="page-hero-eyebrow">Resume</p>
     <h1 id="resume-heading" class="page-hero-title" data-split>My <span class="tx-accent">resume</span></h1>
     <p class="page-hero-lead">A snapshot of my experience, skills, and the work I've shipped over the years.</p>
   </header>
 
-  <div class="resume-actions" data-reveal>
+  <div class="resume-actions">
     <a class="btn-primary" href="{{ resume_pdf }}" download>
       {% include icon.html name="download" class="site-icon" %} Download PDF
     </a>
@@ -29,22 +30,24 @@ noindex: true
     </button>
   </div>
 
-  <article class="resume-doc site-card" data-reveal>
+  <article class="resume-doc site-card">
     <header class="resume-head">
       <p class="resume-name">{{ resume.name }}</p>
       <p class="resume-title">{{ resume.title }}</p>
       <ul class="resume-contact">
         <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
         <li>{{ resume.location }}</li>
+      </ul>
+      <ul class="resume-contact">
         <li><a href="{{ site.url }}">{{ site.url | remove: 'https://' }}</a></li>
-        <li><a href="{{ site.github_link }}">{{ site.github_link | remove: 'https://' }}</a></li>
-        <li><a href="{{ site.linked_in_link }}">{{ site.linked_in_link | remove: 'https://www.' | remove: 'https://' | split: '/' | slice: 0, 3 | join: '/' }}</a></li>
+        <li><a href="{{ site.github_link }}" target="_blank" rel="noopener">{{ site.github_link | remove: 'https://' }}</a></li>
+        <li><a href="{{ site.linked_in_link }}" target="_blank" rel="noopener">{{ site.linked_in_link | remove: 'https://www.' | remove: 'https://' | split: '/' | slice: 0, 3 | join: '/' }}</a></li>
       </ul>
     </header>
 
     <section class="resume-section" aria-labelledby="resume-summary">
       <h2 id="resume-summary" class="resume-section-title">Summary</h2>
-      <p>{{ resume.summary }}</p>
+      <p>{{ resume.summary | replace: "YEARS", years }}</p>
     </section>
 
     <section class="resume-section" aria-labelledby="resume-experience">
@@ -52,7 +55,7 @@ noindex: true
       {% for job in resume.experience %}
         <div class="resume-entry">
           <div class="resume-entry-head">
-            <h3 class="resume-entry-title">{{ job.role }}, {{ job.company }}</h3>
+            <h3 class="resume-entry-title">{{ job.role }}, <a href="{{ site[job.website_key] }}" target="_blank" rel="noopener">{{ job.company }}</a></h3>
             <p class="resume-entry-meta">{{ job.dates }}{% if job.location %} <span aria-hidden="true">|</span> {{ job.location }}{% endif %}</p>
           </div>
           {% for engagement in job.engagements %}
@@ -83,7 +86,7 @@ noindex: true
       <h2 id="resume-projects" class="resume-section-title">Projects and writing</h2>
       <ul class="resume-projects">
         {% for project in resume.projects %}
-          <li><strong>{{ project.name }}:</strong> {{ project.text }} <a href="{{ project.url }}">{{ project.link_label }}</a></li>
+          <li><strong><a href="{{ project.url }}"{% if project.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ project.name }}</a></strong> &mdash; {{ project.text }}</li>
         {% endfor %}
       </ul>
     </section>

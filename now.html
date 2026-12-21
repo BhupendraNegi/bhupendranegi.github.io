@@ -18,7 +18,7 @@ last_updated: 2026-07-04
     <section class="now-block site-card" data-reveal>
       <h2 class="now-block-title"><span class="now-block-icon">{% include icon.html name="hammer" class="site-icon" %}</span> Building &amp; shipping</h2>
       <ul class="now-list">
-        <li>Full-stack development at <strong>ClearStack</strong> &mdash; building Electronic Billing Administration end to end on Ruby on Rails, from data-heavy backend work to the interfaces on top, with performance and clean deployments always in view.</li>
+        <li>At <a href="{{ site.clearstack_url }}" target="_blank" rel="noopener"><strong>ClearStack</strong></a>, I work on a Rails billing app, from importing files to building the screens people use to review them.</li>
         {% for project in site.data.projects limit: 3 %}
         <li>
           {% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener"><strong>{{ project.title }}</strong></a>{% elsif project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener"><strong>{{ project.title }}</strong></a>{% else %}<strong>{{ project.title }}</strong>{% endif %}

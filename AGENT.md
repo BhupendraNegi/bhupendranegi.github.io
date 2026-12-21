@@ -5,7 +5,7 @@ This repository is a Jekyll-powered personal portfolio and blog for Bhupendra Ne
 ## Project Snapshot
 
 - Static site generator: Jekyll 4.x, managed with Bundler.
-- Runtime pins: Ruby `4.0.3`, Bundler `4.0.14`, and Node.js `22.22.3`.
+- Runtime pins: Ruby `4.0.10`, Bundler `4.1.2`, and Node.js `26.15.1`.
 - Design: the light-first "Aurora" theme — white background, navy text, blue accent, blue→violet gradient — with a dark mode via the theme toggle. Fonts: Inter (sans), JetBrains Mono (code), Newsreader (serif accents).
 - Front end: Liquid templates, Version 3 Tailwind CSS, and vanilla JavaScript. (Legacy Materialize CSS, Highlight.js, jQuery, and the old `main.css` have all been removed.)
 - Motion: GSAP (ScrollTrigger, SplitText) in `assets/js/motion.js` — heading intros and scroll reveals, with reduced-motion and no-GSAP fallbacks. Native scroll (Lenis was trialed and reverted).

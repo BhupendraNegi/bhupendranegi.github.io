@@ -73,6 +73,10 @@
     --site-gradient: linear-gradient(120deg, var(--site-gradient-start), var(--site-gradient-end));
   }
 
+  a[href] {
+    text-decoration: none;
+  }
+
   /* Global border-box. Tailwind Preflight is intentionally off, so this single
      rule prevents `width: min(100%, Npx)` + padding containers (e.g.
      .site-page-inner) from overflowing horizontally under the default
@@ -1952,10 +1956,17 @@
     font-size: 1.02rem;
   }
 
-  .about-bio-lead {
+  .about-bio-quote {
+    border-inline-start: 2px solid var(--site-border-hover);
     color: var(--site-text);
-    font: 600 clamp(1.2rem, 2.6vw, 1.5rem)/1.45 var(--font-sans);
-    letter-spacing: -0.01em;
+    font: 400 clamp(1.08rem, 2vw, 1.22rem)/1.6 var(--font-serif);
+    margin: 0;
+    max-width: 59ch;
+    padding-inline-start: 1rem;
+  }
+
+  .about-bio-quote p {
+    margin: 0;
   }
 
   .about-bio-text {
@@ -3162,9 +3173,6 @@
     /* accent-strong (not accent) so inline link text clears WCAG AA on white:
        #2563eb = 5.17:1 vs #3b82f6 = 3.68:1. */
     color: var(--site-accent-strong);
-    text-decoration-color: color-mix(in srgb, var(--site-accent-strong) 40%, transparent);
-    text-decoration-thickness: 0.08em;
-    text-underline-offset: 0.18em;
   }
 
   .site-link:hover,
@@ -3173,7 +3181,6 @@
   .entry a:hover,
   .back-link:hover {
     color: var(--site-accent-strong);
-    text-decoration-color: currentColor;
   }
 
   .post .read-more,
@@ -3966,7 +3973,6 @@
 
   .resume-doc a {
     color: var(--site-accent-strong);
-    text-underline-offset: 0.18em;
   }
 
   .resume-head {
@@ -3989,11 +3995,20 @@
     display: flex;
     flex-wrap: wrap;
     font-size: 0.88rem;
-    gap: 0.15rem 1.1rem;
+    gap: 0.15rem 0.75em;
     justify-content: center;
     list-style: none;
     margin: 0.5rem 0 0;
     padding: 0;
+  }
+
+  .resume-contact li + li {
+    border-inline-start: 1px solid var(--site-border);
+    padding-inline-start: 0.75em;
+  }
+
+  .resume-contact + .resume-contact {
+    margin-top: 0.2rem;
   }
 
   .resume-section {
@@ -4444,7 +4459,7 @@
    document. Unlayered on purpose so it wins over the component layer. */
 @media print {
   @page {
-    margin: 10mm 13mm;
+    margin: 21pt 36pt;
   }
 
   /* Everything on the résumé is sized in rem, so scaling the root fits it on
@@ -4475,6 +4490,13 @@
     transition: none;
   }
 
+  .v3-page-ready .site-content,
+  .v3-page-leaving .site-content {
+    animation: none;
+    opacity: 1;
+    transition: none;
+  }
+
   .site-main.site-page,
   .site-page-inner,
   .resume-page {
@@ -4488,19 +4510,32 @@
     border: 0;
     box-shadow: none;
     color: #000;
-    line-height: 1.45;
+    --font-sans: Helvetica, Arial, sans-serif;
+    font: 9pt/1.31 var(--font-sans);
     max-width: none;
     padding: 0;
   }
 
-  .resume-name,
+  .resume-head {
+    border-bottom: 0.75pt solid #204e6e;
+    padding-bottom: 5pt;
+  }
+
+  .resume-name {
+    color: #204e6e;
+    font: 700 19pt/1.12 var(--font-sans);
+  }
+
+  .resume-doc .resume-title,
   .resume-entry-title {
-    color: #000;
+    color: #111;
+    font: 700 10pt/1.25 var(--font-sans);
   }
 
   .resume-contact,
   .resume-entry-meta {
-    color: #333;
+    color: #444;
+    font-size: 8.5pt;
   }
 
   .resume-doc a {
@@ -4508,22 +4543,37 @@
   }
 
   .resume-section {
-    margin-top: 9pt;
-  }
-
-  .resume-section-title,
-  .resume-engagement {
-    color: #1f4e79;
+    margin-top: 6pt;
   }
 
   .resume-section-title {
-    border-bottom-color: #1f4e79;
+    border-bottom: 0.65pt solid #204e6e;
+    color: #204e6e;
+    font-size: 9.25pt;
+    letter-spacing: 0.09em;
+    margin-bottom: 3pt;
+    padding-bottom: 2pt;
+  }
+
+  .resume-engagement {
+    color: #465f73;
+    font-size: 8.75pt;
+    margin-top: 3pt;
+  }
+
+  .resume-skills,
+  .resume-projects {
+    gap: 1.4pt;
   }
 
   .resume-entry-head,
   .resume-engagement,
   .resume-section-title {
     break-after: avoid;
+  }
+
+  .resume-list {
+    padding-left: 12pt;
   }
 
   .resume-list li {

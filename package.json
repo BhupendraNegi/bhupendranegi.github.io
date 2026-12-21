@@ -18,21 +18,21 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tailwindcss/cli": "^4.3.0",
-    "devicon": "2.16.0",
-    "eslint": "^10.15.0",
-    "globals": "^17.6.0",
-    "js-yaml": "5.5.0",
-    "lucide-static": "1.18.0",
-    "markdownlint-cli2": "^0.24.1",
-    "prettier": "^3.8.4",
-    "stylelint": "^17.13.0",
-    "stylelint-config-standard": "^40.0.0",
+    "devicon": "2.18.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "js-yaml": "5.6.1",
+    "lucide-static": "1.94.0",
+    "markdownlint-cli2": "^0.25.0",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
     "tailwindcss": "^4.3.0"
   },
-  "comments": {
-    "overrides": "micromark-extension-math (via markdownlint) requires katex ^0.16.0, which is affected by GHSA-238p-pmpm-9mq7. Force the patched 0.18 line. Drop when markdownlint ships a katex >= 0.18.2 upstream."
-  },
   "overrides": {
-    "katex": "^0.18.2"
+    "katex": "^0.19.1"
+  },
+  "comments": {
+    "overrides": "Keep KaTeX on a patched release while micromark-extension-math requires the 0.16 line (GHSA-238p-pmpm-9mq7)."
   }
 }

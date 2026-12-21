@@ -23,14 +23,11 @@ post; without it the modified date is the publish date. {% endcomment %}
   {% if page.noindex %}<meta name="robots" content="noindex" />{% endif %}
   <script>
     (function() {
-      // A stored choice wins; otherwise follow the system colour scheme.
-      // Storage access can throw (blocked cookies/private modes), so guard it.
-      var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) { t = null; }
-      if (t !== 'dark' && t !== 'light') {
-        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      document.documentElement.setAttribute('data-theme', t);
+      var theme = 'light';
+      try {
+        if (localStorage.getItem('theme') === 'dark') theme = 'dark';
+      } catch (e) { /* Use light when storage is unavailable. */ }
+      document.documentElement.setAttribute('data-theme', theme);
 
       // Scroll reveals are a progressive enhancement: only arm them when JS runs
       // and motion is allowed, so content stays visible if JS fails or the user

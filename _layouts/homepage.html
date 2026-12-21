@@ -14,7 +14,7 @@ layout: default
         <h1 class="hero-name" data-reveal data-reveal-order="2" data-split>{{ hero.name | default: site.name }}</h1>
         <p class="hero-role" data-reveal data-reveal-order="3">
           <span class="hero-role-main">{{ hero.role }}</span>
-          {% if hero.current %}<span class="hero-role-at">@ {{ hero.current }}</span>{% endif %}
+          {% if hero.current %}<span class="hero-role-at">at <a href="{{ site.clearstack_url }}" target="_blank" rel="noopener">{{ hero.current }}</a></span>{% endif %}
         </p>
         {% if hero.stack %}<p class="hero-stack" data-reveal data-reveal-order="3">{{ hero.stack }}</p>{% endif %}
         {% if hero.blurb %}<p class="hero-blurb" data-reveal data-reveal-order="4">{{ hero.blurb | replace: "YEARS", years }}</p>{% endif %}

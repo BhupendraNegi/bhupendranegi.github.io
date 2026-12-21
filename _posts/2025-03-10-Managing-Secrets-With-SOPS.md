@@ -8,7 +8,7 @@ icon: lock-keyhole
 ---
 
 -------
-Secrets management is a problem in every stack, not just Rails. [SOPS](https://github.com/getsops/sops) (Secrets OPerationS) is a framework-agnostic tool that encrypts just the **values** in a YAML/JSON/ENV file, supports multiple keys and cloud KMS, and produces diffs you can actually review — so you can safely commit your secrets to git. It works with anything, but since I reach for it most often on Rails, that's the example we'll use here. Rails' own encrypted credentials are a fine starting point, but they have limits: one shared key, an all-or-nothing file, and noisy diffs — exactly what SOPS fixes.
+Secrets management is a problem in every stack, not just Rails. [SOPS](https://github.com/getsops/sops){:target="_blank" rel="noopener"} (Secrets OPerationS) is a framework-agnostic tool that encrypts just the **values** in a YAML/JSON/ENV file, supports multiple keys and cloud KMS, and produces diffs you can actually review — so you can safely commit your secrets to git. It works with anything, but since I reach for it most often on Rails, that's the example we'll use here. Rails' own encrypted credentials are a fine starting point, but they have limits: one shared key, an all-or-nothing file, and noisy diffs — exactly what SOPS fixes.
 
 <figure class="post-figure">
   <div class="post-figure-flow">
@@ -48,7 +48,7 @@ Secrets management is a problem in every stack, not just Rails. [SOPS](https://g
 
 ##### Install SOPS and age
 
-We'll use [age](https://github.com/FiloSottile/age) for keys — it's simpler than PGP and perfect for a small team.
+We'll use [age](https://github.com/FiloSottile/age){:target="_blank" rel="noopener"} for keys — it's simpler than PGP and perfect for a small team.
 
 ```bash
 brew install sops age

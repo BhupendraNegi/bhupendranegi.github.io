@@ -129,7 +129,7 @@ git tag -a v1.0 -m "release"    # create an annotated tag
 
 ### Oh My Zsh git aliases
 
-Shortcuts from the [Oh My Zsh git plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git) — the ones I type all day:
+Shortcuts from the [Oh My Zsh git plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git){:target="_blank" rel="noopener"} — the ones I type all day:
 
 ```bash
 gst        # git status
@@ -404,7 +404,7 @@ Version managers, dependencies, the run stack, and migrations.
 
 ### mise
 
-[mise](https://mise.jdx.dev/) is a polyglot version + tool manager (a fast
+[mise](https://mise.jdx.dev/){:target="_blank" rel="noopener"} is a polyglot version + tool manager (a fast
 successor to asdf) — one `mise.toml` pins every language and tool a project needs:
 
 ```bash

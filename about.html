@@ -9,8 +9,8 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
 <section class="about-page" aria-labelledby="about-heading">
   <header class="page-hero" data-reveal>
     <p class="page-hero-eyebrow">About me</p>
-    <h1 id="about-heading" class="page-hero-title" data-split>A developer who loves <span class="tx-accent">building things</span></h1>
-    <p class="page-hero-lead">{{ years }} years turning ideas into clean, maintainable web applications &mdash; mostly with Ruby on Rails and React.</p>
+    <h1 id="about-heading" class="page-hero-title" data-split>Hi, I’m <span class="tx-accent">Bhupendra.</span></h1>
+    <p class="page-hero-lead">I’m a software developer in Bengaluru. I’ve been building web applications with Ruby on Rails and React since 2019.</p>
   </header>
 
   <div class="about-intro">
@@ -22,10 +22,10 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
         </picture>
       </div>
       <h2 class="about-card-name">Bhupendra Negi</h2>
-      <p class="about-card-role">Senior Software Developer <span class="about-card-at">@ ClearStack</span></p>
+      <p class="about-card-role">Senior Software Developer <span class="about-card-at">at <a href="{{ site.clearstack_url }}" target="_blank" rel="noopener">ClearStack</a></span></p>
       <ul class="about-card-facts">
-        <li>{% include icon.html name="map-pin" class="site-icon" %} Bangalore, India</li>
-        <li>{% include icon.html name="briefcase" class="site-icon" %} {{ years }}+ years experience</li>
+        <li>{% include icon.html name="map-pin" class="site-icon" %} Bengaluru, India</li>
+        <li>{% include icon.html name="briefcase" class="site-icon" %} {{ years }}+ years of experience</li>
       </ul>
       <ul class="hero-social about-card-social">
         <li><a href="{{ site.github_link }}" target="_blank" rel="noopener" aria-label="GitHub">{% include social-icon.html name="github" %}</a></li>
@@ -36,25 +36,31 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
     </aside>
 
     <div class="about-bio" data-reveal>
-      <p class="about-bio-lead">👋 Hey there! I'm Bhupendra &mdash; a developer who likes to think of himself as a digital wizard weaving magic through lines of code.</p>
-      <p class="about-bio-text">A full-stack developer with {{ years }} years building scalable web apps, end to end. Here's what I care about most:</p>
+      <blockquote class="about-bio-quote">
+        <p>“I got my start in Java, writing a management system for my school. In college I built an Android music player. I still like the idea that something I wrote could sit on my phone alongside the apps I used every day.”</p>
+      </blockquote>
+      <p class="about-bio-text">My side projects usually start with a small question. Can I shrink this PDF without sending it to a stranger’s server? What time will this job actually run in Bengaluru? These are a few of my answers.</p>
       <div class="about-values">
         <div class="about-value site-card">
           <span class="about-value-icon">{% include icon.html name="code-2" class="site-icon" %}</span>
-          <h3 class="about-value-title">Clean code</h3>
-          <p class="about-value-text">Readable, maintainable code that's a pleasure to work in.</p>
+          {% assign tool = site.data.projects | where: "title", "CompressKaro" | first %}
+          <h3 class="about-value-title"><a href="{{ tool.url }}" target="_blank" rel="noopener">CompressKaro</a></h3>
+          <p class="about-value-text">Shrink a PDF or an image without uploading your file.</p>
         </div>
         <div class="about-value site-card">
           <span class="about-value-icon">{% include icon.html name="puzzle" class="site-icon" %}</span>
-          <h3 class="about-value-title">Problem solving</h3>
-          <p class="about-value-text">Untangling gnarly backend and data problems.</p>
+          {% assign tool = site.data.projects | where: "title", "CronLens" | first %}
+          <h3 class="about-value-title"><a href="{{ tool.url }}" target="_blank" rel="noopener">CronLens</a></h3>
+          <p class="about-value-text">Check when a cron job will run in your time zone.</p>
         </div>
         <div class="about-value site-card">
           <span class="about-value-icon">{% include icon.html name="sparkles" class="site-icon" %}</span>
-          <h3 class="about-value-title">Great UX</h3>
-          <p class="about-value-text">Shipping products that feel great to use.</p>
+          {% assign tool = site.data.projects | where: "title", "HookView" | first %}
+          <h3 class="about-value-title"><a href="{{ tool.url }}" target="_blank" rel="noopener">HookView</a></h3>
+          <p class="about-value-text">Send a webhook to a temporary inbox and see exactly what arrived.</p>
         </div>
       </div>
+      <p class="about-bio-text">Bengaluru is home these days, but I grew up in Dehradun. My idea of a good break is a trek back in the hills. Every so often, a walk turns into a poem.</p>
       <div class="about-actions">
         <a class="btn-primary" href="/projects">{% include icon.html name="folder-open" class="site-icon" %} View Projects</a>
         <a class="btn-ghost" href="/contact">{% include icon.html name="mail" class="site-icon" %} Get in touch</a>
@@ -64,28 +70,19 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
 
   <section class="about-journey" aria-labelledby="journey-heading">
     <div class="section-head" data-reveal>
-      <h2 id="journey-heading" class="section-title">The journey <span class="grad">so far</span></h2>
+      <h2 id="journey-heading" class="section-title">Work and <span class="grad">education</span></h2>
     </div>
     <ol class="journey">
       <li class="journey-item" data-reveal>
         <span class="journey-marker" aria-hidden="true">🚀</span>
         <div class="journey-body">
           <div class="journey-meta">
-            <span class="journey-role">Sr. Software Developer</span>
+            <span class="journey-role">Senior Software Developer</span>
             <span class="journey-dot" aria-hidden="true">·</span>
-            <span class="journey-org">ClearStack</span>
+            <a class="journey-org" href="{{ site.clearstack_url }}" target="_blank" rel="noopener">ClearStack</a>
             <span class="journey-date">Mar 2022 &ndash; Present</span>
           </div>
-          <p class="journey-text">Gnarly backend and data work on Electronic Billing Administration, with a focus on performance and clean deployment.</p>
-          <div class="journey-tech">
-            <span class="skill-chip">{% include tech-icon.html name="rails-plain" class="about_skill_icon" %} Ruby on Rails</span>
-            <span class="skill-chip">{% include tech-icon.html name="typescript-plain" class="about_skill_icon" %} Typescript</span>
-            <span class="skill-chip">{% include tech-icon.html name="docker-plain" class="about_skill_icon" %} Docker</span>
-            <span class="skill-chip">{% include tech-icon.html name="postgresql-plain" class="about_skill_icon" %} PostgreSQL</span>
-            <span class="skill-chip">{% include tech-icon.html name="oracle-original" class="about_skill_icon" %} Oracle</span>
-            <span class="skill-chip">{% include tech-icon.html name="terraform-plain" class="about_skill_icon" %} Terraform</span>
-            <span class="skill-chip">{% include tech-icon.html name="amazonwebservices-plain" class="about_skill_icon" %} AWS</span>
-          </div>
+          <p class="journey-text">At ClearStack, I work on everything from billing software to a platform for clean water projects. I like that a day spent writing Ruby can mean learning about a completely different line of work.</p>
         </div>
       </li>
       <li class="journey-item" data-reveal>
@@ -94,17 +91,10 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
           <div class="journey-meta">
             <span class="journey-role">Full Stack Developer</span>
             <span class="journey-dot" aria-hidden="true">·</span>
-            <span class="journey-org">eLitmus</span>
+            <a class="journey-org" href="{{ site.elitmus_url }}" target="_blank" rel="noopener">eLitmus</a>
             <span class="journey-date">Aug 2019 &ndash; Feb 2022</span>
           </div>
-          <p class="journey-text">My first taste of shipping products people rely on &mdash; payments, auth, and dashboards, built end to end.</p>
-          <div class="journey-tech">
-            <span class="skill-chip">{% include tech-icon.html name="rails-plain" class="about_skill_icon" %} Ruby on Rails</span>
-            <span class="skill-chip">{% include tech-icon.html name="ruby-plain" class="about_skill_icon" %} Ruby</span>
-            <span class="skill-chip">{% include tech-icon.html name="react-plain" class="about_skill_icon" %} React</span>
-            <span class="skill-chip">{% include tech-icon.html name="javascript-plain" class="about_skill_icon" %} JavaScript</span>
-            <span class="skill-chip">{% include tech-icon.html name="mysql-plain" class="about_skill_icon" %} MySQL</span>
-          </div>
+          <p class="journey-text">I started my career at eLitmus, building software for people looking for their first job. I got to see both sides of hiring, from a candidate booking a test to a recruiter deciding whom to interview.</p>
         </div>
       </li>
       <li class="journey-item" data-reveal>
@@ -116,12 +106,7 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
             <span class="journey-org">BTKIT, Dwarahat</span>
             <span class="journey-date">2015 &ndash; 2019</span>
           </div>
-          <p class="journey-text">Dove headfirst into computer science &mdash; the logic behind real applications &mdash; with Android side-projects along the way.</p>
-          <div class="journey-tech">
-            <span class="skill-chip">{% include tech-icon.html name="java-plain" class="about_skill_icon" %} Java</span>
-            <span class="skill-chip">{% include tech-icon.html name="cplusplus-plain" class="about_skill_icon" %} C++</span>
-            <span class="skill-chip">{% include tech-icon.html name="android-plain" class="about_skill_icon" %} Android</span>
-          </div>
+          <p class="journey-text">I studied computer science and spent some of my time outside class building Android apps. One of them was a music player called Tenor Play.</p>
         </div>
       </li>
       <li class="journey-item" data-reveal>
@@ -131,14 +116,9 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
             <span class="journey-role">Schooling</span>
             <span class="journey-dot" aria-hidden="true">·</span>
             <span class="journey-org">K.V. Upper Camp, Dehradun</span>
-            <span class="journey-date">till 2014</span>
+            <span class="journey-date">Until 2014</span>
           </div>
-          <p class="journey-text">Where the spark began &mdash; a school management system built in Java set me on the path to coding.</p>
-          <div class="journey-tech">
-            <span class="skill-chip">{% include tech-icon.html name="java-plain" class="about_skill_icon" %} Java</span>
-            <span class="skill-chip">{% include tech-icon.html name="c-plain" class="about_skill_icon" %} C</span>
-            <span class="skill-chip">{% include tech-icon.html name="cplusplus-plain" class="about_skill_icon" %} C++</span>
-          </div>
+          <p class="journey-text">This is where I started learning Java.</p>
         </div>
       </li>
     </ol>
@@ -150,7 +130,7 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
   <div class="skills_wrapper">
     {% for tech_group in site.data.skills %}
       <section class="skill_group site-card" data-reveal>
-        <h4 class="heading">{{tech_group.name}}</h4>
+        <h3 class="heading">{{ tech_group.name }}</h3>
         <div class="skills">
           {% for tech in tech_group.skills %}
             <span class="skill-chip">{% include tech-icon.html name=tech.class class="about_skill_icon" %}<span class="skill_names">{{tech.skill_name}}</span></span>

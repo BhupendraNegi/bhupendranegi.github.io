@@ -55,9 +55,9 @@ Still open:
 
 Phase 1 notes:
 
-- Ruby is pinned to `4.0.3` because this environment already verifies Jekyll on that version.
-- Bundler is locked at `4.0.14`.
-- Node is pinned to `22.22.3` for Tailwind CLI tooling.
+- Ruby is pinned to `4.0.10` because this environment already verifies Jekyll on that version.
+- Bundler is locked at `4.1.2`.
+- Node is pinned to `26.15.1` for Tailwind CLI tooling.
 - The Gemfile now lists direct project dependencies only, with `bigdecimal` kept explicit for Ruby 4 compatibility.
 - Tailwind source CSS is excluded from Jekyll output; the compiled `assets/css/version-3.css` can be committed so branch-based GitHub Pages deployment remains possible.
 - GitHub Actions is deferred until the site depends on an uncommitted build artifact or needs a custom deployment pipeline.

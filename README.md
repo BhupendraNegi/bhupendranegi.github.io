@@ -56,9 +56,9 @@ This repository contains a static portfolio site with:
 
 Recommended runtimes:
 
-- Ruby `4.0.3`
-- Bundler `4.0.14`
-- Node.js `22.22.3`
+- Ruby `4.0.10`
+- Bundler `4.1.2`
+- Node.js `26.15.1`
 
 These are pinned in `.ruby-version` and `.node-version`.
 

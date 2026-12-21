@@ -12,15 +12,15 @@ title: Senior Software Developer
 location: Bengaluru, India
 
 summary: >-
-  Full-stack engineer with six years of experience building and modernizing
-  Ruby on Rails and React applications for clients in insurance, education, and
-  the non-profit sector. Strengths include legacy framework upgrades, search and
-  background-job infrastructure, payment integrations, and containerized
-  deployment pipelines.
+  I’m a full-stack developer with YEARS years of experience building web
+  applications with Ruby on Rails and React. At eLitmus, I worked on online
+  payments and a campus hiring dashboard. At ClearStack, I build insurance
+  billing software and modernize long-running Rails applications.
 
 experience:
   - role: Senior Software Developer
     company: ClearStack
+    website_key: clearstack_url
     dates: Mar 2022 – Present
     location: Bengaluru, India
     engagements:
@@ -72,13 +72,13 @@ experience:
 
   - role: Full Stack Developer
     company: eLitmus Evaluation Pvt. Ltd.
+    website_key: elitmus_url
     dates: Aug 2019 – Feb 2022
     location: Bengaluru, India
     highlights:
       - >-
-        Launched the gift-card store end to end across five areas:
-        administrator setup, catalogue management, bulk code uploads, checkout,
-        and customer purchases, contributing to measurable sales growth.
+        Built a gift-card store where administrators could manage the catalogue
+        and upload codes in bulk, and customers could buy cards online.
       - >-
         Integrated Razorpay payments for test bookings and gift-card purchases
         through a single reusable checkout flow.
@@ -111,8 +111,12 @@ projects:
     text: A disposable webhook inbox for inspecting headers, query parameters, and JSON payloads.
     link_label: github/hookview
     url: https://github.com/BhupendraNegi/hookview
+  - name: Home Automation
+    text: Connected Google Assistant to a NodeMCU ESP8266 board for voice-controlled home automation.
+    link_label: github/Home_Automation
+    url: https://github.com/BhupendraNegi/Home_Automation
   - name: Writing
-    text: Published technical articles on Rails, React, data pipelines, and DevOps.
+    text: Wrote about importing CSV files with Kiba, moving jobs to Solid Queue, and deploying Rails with Kamal.
     link_label: bhupendranegi.github.io/blog
     url: /blog/
 

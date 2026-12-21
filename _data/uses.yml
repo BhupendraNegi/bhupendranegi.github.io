@@ -33,13 +33,13 @@
   items:
     - name: Ruby & Rails
       icon: ruby-plain
-      detail: Ruby 4.0.3 and Rails 8 — my main backend stack.
+      detail: Ruby 4.0.10 and Rails 8.1.4.1 — my main backend stack.
     - name: JavaScript / TypeScript
       icon: typescript-plain
       detail: Vanilla JS on this site; TypeScript at work and in side projects.
     - name: Node.js
       icon: nodejs-plain
-      detail: 22.22.3, pinned per project with mise.
+      detail: 26.15.1, pinned per project with mise.
     - name: React & Next.js
       icon: react-original
       detail: For rich front ends — CronLens and HookView run on Next.js.
