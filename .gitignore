@@ -6,3 +6,5 @@ _site
 vendor
 node_modules
 npm-debug.log*
+
+_tests/.output/

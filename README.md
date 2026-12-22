@@ -149,3 +149,18 @@ npm run build
 ```
 
 For UI changes, also check the site locally with `bundle exec jekyll serve` and verify the home page, navigation, project filters/modals, blog pages, theme toggle, contact form, and resume link.
+
+### Browser tests and coverage
+
+After installing the project dependencies, install Chromium once and run the suite from the repository root:
+
+```sh
+npx playwright install --only-shell chromium
+npm run test:coverage
+```
+
+Playwright builds a temporary site and serves it on port 4173. Open `_tests/.output/report/index.html` for the individual tests and `_tests/.output/report/coverage/index.html` to inspect executed and missed lines, functions, and branches in `assets/js/`. Pull requests and pushes to main upload both reports in the **browser-tests-and-coverage** Actions artifact.
+
+The suite exercises search, navigation, themes, filters, galleries, comments, print, clipboard handling, and contact form retries. Chromium tests cover both reduced and full motion using the site's GSAP version served locally. External services use local test responses. The coverage check requires every line, function, branch, statement, and byte in each site script to be covered. Use `npm run test:e2e -- --grep "gallery"` to run selected tests without the full-suite coverage check.
+
+Ruby build tests run separately with `bundle exec ruby _tests/site_test.rb`. Cross-browser rendering and live third-party service availability are outside the JavaScript coverage figure.

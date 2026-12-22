@@ -11,6 +11,7 @@ group :jekyll_plugins do
 end
 
 group :development do
+  gem "minitest", "~> 6.1"
   # Validates the built _site HTML: broken internal links, missing images,
   # malformed markup. Run via ./bin/lint (see bin/lint and package.json).
   gem "html-proofer", "~> 5.0"

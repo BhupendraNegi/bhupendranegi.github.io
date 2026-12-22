@@ -18,6 +18,7 @@
   "globs": ["**/*.md"],
   "ignores": [
     "_site/**",
+    "_tests/.output/**",
     "node_modules/**",
     "vendor/**",
     ".github/**"

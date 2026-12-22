@@ -254,9 +254,7 @@
   }
 
   function initializeCarousels(root) {
-    var scope = root || document;
-
-    scope.querySelectorAll('.carousel').forEach(function(carousel) {
+    root.querySelectorAll('.carousel').forEach(function(carousel) {
       var slides = getCarouselSlides(carousel);
       var activeIndex = 0;
 
@@ -409,9 +407,7 @@
     activeModal.setAttribute('aria-hidden', 'true');
     activeModal = null;
 
-    if (modalOverlay) {
-      modalOverlay.hidden = true;
-    }
+    modalOverlay.hidden = true;
 
     document.body.classList.remove('modal-open');
 
@@ -440,9 +436,7 @@
 
   function initializeModals() {
     // Capture project modals in document order before any are portalled.
-    if (!projectModals.length) {
-      projectModals = Array.prototype.slice.call(document.querySelectorAll('.project_list .modal'));
-    }
+    projectModals = Array.prototype.slice.call(document.querySelectorAll('.project_list .modal'));
 
     document.querySelectorAll('.modal').forEach(function(modal) {
       modal.setAttribute('aria-hidden', modal.classList.contains('is-open') ? 'false' : 'true');
@@ -532,7 +526,7 @@
       setStatus('Sending your message...', false);
 
       fetch(form.action, {
-        method: form.method || 'POST',
+        method: form.method,
         body: new FormData(form),
         headers: {
           Accept: 'application/json'
@@ -587,7 +581,7 @@
 
     document.querySelectorAll('nav ul li a').forEach(function(link) {
       var linkPath = normalizePath(link.getAttribute('href'));
-      var underline = link.parentElement ? link.parentElement.querySelector('.nav-underline') : null;
+      var underline = link.parentElement.querySelector('.nav-underline');
       var isActive = linkPath !== '/' && (currentPath === linkPath || currentPath.indexOf(linkPath + '/') === 0);
 
       if (underline && isActive) {
@@ -664,8 +658,7 @@
       return;
     }
 
-    var scope = root || document;
-    var elements = scope.querySelectorAll('[data-reveal]:not(.is-revealed)');
+    var elements = root.querySelectorAll('[data-reveal]:not(.is-revealed)');
 
     if (!elements.length) {
       return;
@@ -737,7 +730,7 @@
       if (event.key === 'Escape') {
         if (siteSearchOpen) {
           event.preventDefault();
-          if (closeSiteSearch) { closeSiteSearch(); }
+          closeSiteSearch();
           return;
         }
 
@@ -801,7 +794,7 @@
     var headings = Array.prototype.slice.call(
       content.querySelectorAll(levels)
     ).filter(function(heading) {
-      return (heading.textContent || '').trim().length > 0;
+      return heading.textContent.trim().length > 0;
     });
 
     if (headings.length < 2) {
@@ -838,7 +831,7 @@
 
       link.className = 'post-toc-link ' + (level === minLevel ? 'is-lvl-1' : 'is-lvl-2');
       link.href = '#' + id;
-      link.textContent = (heading.textContent || '').trim();
+      link.textContent = heading.textContent.trim();
       item.appendChild(link);
       list.appendChild(item);
 
@@ -922,7 +915,7 @@
       }
 
       var language = '';
-      var match = (block.className || '').match(/language-([\w-]+)/);
+      var match = block.className.match(/language-([\w-]+)/);
 
       if (match) {
         language = match[1];
@@ -1002,13 +995,7 @@
   function appendHighlightedText(parent, text, terms) {
     var value = String(text);
     var escapedTerms = terms
-      .filter(function(term) { return Boolean(term); })
       .map(function(term) { return term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
-
-    if (!escapedTerms.length) {
-      parent.appendChild(document.createTextNode(value));
-      return;
-    }
 
     // Splitting on a capturing group keeps the matches: odd indexes are hits.
     var parts = value.split(new RegExp('(' + escapedTerms.join('|') + ')', 'gi'));
@@ -1037,9 +1024,6 @@
 
     for (var i = 0; i < terms.length; i += 1) {
       var term = terms[i];
-      if (!term) {
-        continue;
-      }
       if (title.indexOf(term) !== -1) {
         total += 12;
       } else if (body.indexOf(term) !== -1) {
@@ -1053,13 +1037,7 @@
   }
 
   function rankSearchResults(index, query) {
-    var trimmed = (query || '').trim().toLowerCase();
-
-    if (!trimmed || !index) {
-      return { terms: [], results: [] };
-    }
-
-    var terms = trimmed.split(/\s+/);
+    var terms = query.trim().toLowerCase().split(/\s+/);
     var results = index
       .map(function(doc) { return { doc: doc, score: searchScoreDoc(doc, terms) }; })
       .filter(function(entry) { return entry.score > 0; })

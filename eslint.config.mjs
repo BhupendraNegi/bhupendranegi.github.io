@@ -10,6 +10,7 @@ export default [
   {
     ignores: [
       "_site/**",
+      "_tests/.output/**",
       "node_modules/**",
       "vendor/**",
       ".jekyll-cache/**",

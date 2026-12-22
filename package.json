@@ -13,17 +13,22 @@
     "lint:js": "eslint .",
     "lint:css": "stylelint assets/css/tailwind.css assets/css/syntax.css",
     "lint:md": "markdownlint-cli2",
-    "lint:data": "prettier --check \"**/*.{json,yml,yaml}\""
+    "lint:data": "prettier --check \"**/*.{json,yml,yaml}\"",
+    "test:e2e": "playwright test --config _tests/browser/playwright.config.mjs",
+    "test:coverage": "npm run test:e2e && node _tests/browser/check-coverage.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/cli": "^4.3.0",
     "devicon": "2.18.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
+    "gsap": "3.15.1",
     "js-yaml": "5.6.1",
     "lucide-static": "1.94.0",
     "markdownlint-cli2": "^0.25.0",
+    "monocart-reporter": "^2.15.2",
     "prettier": "^3.10.3",
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
