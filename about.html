@@ -10,18 +10,18 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
   <header class="page-hero" data-reveal>
     <p class="page-hero-eyebrow">About me</p>
     <h1 id="about-heading" class="page-hero-title" data-split>Hi, I’m <span class="tx-accent">Bhupendra.</span></h1>
-    <p class="page-hero-lead">I’m a software developer in Bengaluru. I’ve been building web applications with Ruby on Rails and React since 2019.</p>
+    <p class="page-hero-lead">I’m a software developer based in Bengaluru. I’ve worked with Rails and React since 2019, and I write about the things I wish I’d understood a little sooner.</p>
   </header>
 
   <div class="about-intro">
-    <aside class="about-card site-card" data-reveal>
+    <aside class="about-card site-card" aria-labelledby="profile-name" data-reveal>
       <div class="about-portrait" aria-hidden="true">
         <picture>
           <source type="image/webp" srcset="/assets/images/bhupendra.webp">
           <img src="/assets/images/bhupendra.png" class="about_img" alt="Bhupendra Negi">
         </picture>
       </div>
-      <h2 class="about-card-name">Bhupendra Negi</h2>
+      <h2 id="profile-name" class="about-card-name">Bhupendra Negi</h2>
       <p class="about-card-role">Senior Software Developer <span class="about-card-at">at <a href="{{ site.clearstack_url }}" target="_blank" rel="noopener">ClearStack</a></span></p>
       <ul class="about-card-facts">
         <li>{% include icon.html name="map-pin" class="site-icon" %} Bengaluru, India</li>
@@ -37,9 +37,9 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
 
     <div class="about-bio" data-reveal>
       <blockquote class="about-bio-quote">
-        <p>“I got my start in Java, writing a management system for my school. In college I built an Android music player. I still like the idea that something I wrote could sit on my phone alongside the apps I used every day.”</p>
+        <p>“At school, I used Java to build a school management system. By college I was writing Android apps. Of all the things I made back then, the music player still makes me smile. I could put on a song and listen to it through something I’d built.”</p>
       </blockquote>
-      <p class="about-bio-text">My side projects usually start with a small question. Can I shrink this PDF without sending it to a stranger’s server? What time will this job actually run in Bengaluru? These are a few of my answers.</p>
+      <p class="about-bio-text">A few things I’ve made in my spare time are small enough to try right here in your browser.</p>
       <div class="about-values">
         <div class="about-value site-card">
           <span class="about-value-icon">{% include icon.html name="code-2" class="site-icon" %}</span>
@@ -60,7 +60,7 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
           <p class="about-value-text">Send a webhook to a temporary inbox and see exactly what arrived.</p>
         </div>
       </div>
-      <p class="about-bio-text">Bengaluru is home these days, but I grew up in Dehradun. My idea of a good break is a trek back in the hills. Every so often, a walk turns into a poem.</p>
+      <p class="about-bio-text">I grew up in Dehradun, and a trek in the hills is still my favourite way to spend a few days off. I write a little poetry, too.</p>
       <div class="about-actions">
         <a class="btn-primary" href="/projects">{% include icon.html name="folder-open" class="site-icon" %} View Projects</a>
         <a class="btn-ghost" href="/contact">{% include icon.html name="mail" class="site-icon" %} Get in touch</a>
@@ -82,7 +82,7 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
             <a class="journey-org" href="{{ site.clearstack_url }}" target="_blank" rel="noopener">ClearStack</a>
             <span class="journey-date">Mar 2022 &ndash; Present</span>
           </div>
-          <p class="journey-text">At ClearStack, I work on everything from billing software to a platform for clean water projects. I like that a day spent writing Ruby can mean learning about a completely different line of work.</p>
+          <p class="journey-text">One thing I enjoy at ClearStack is how often a question about the code turns into a conversation about someone’s workday. Those conversations usually teach me something I’d have missed at my desk.</p>
         </div>
       </li>
       <li class="journey-item" data-reveal>
@@ -94,7 +94,7 @@ description: About Bhupendra Negi — a software engineer specialising in Ruby o
             <a class="journey-org" href="{{ site.elitmus_url }}" target="_blank" rel="noopener">eLitmus</a>
             <span class="journey-date">Aug 2019 &ndash; Feb 2022</span>
           </div>
-          <p class="journey-text">I started my career at eLitmus, building software for people looking for their first job. I got to see both sides of hiring, from a candidate booking a test to a recruiter deciding whom to interview.</p>
+          <p class="journey-text">My first full-time developer role. This is where I learned what happens to a feature after it ships, when people start using it in ways you didn’t expect.</p>
         </div>
       </li>
       <li class="journey-item" data-reveal>
